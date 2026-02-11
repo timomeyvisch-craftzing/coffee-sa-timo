@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SA Coffee Co. Coffee Collection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#606bd2",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#13141f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .product-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<!-- Navigation Bar -->
+<nav class="fixed top-0 left-0 right-0 h-16 bg-white dark:bg-background-dark border-b border-slate-200 dark:border-slate-800 z-50">
+<div class="max-w-[1280px] mx-auto px-6 h-full flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="text-xl font-bold tracking-tight text-primary">SA Coffee Co.</span>
+</div>
+<div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Shop</a>
+<a class="hover:text-primary transition-colors" href="#">Wholesale</a>
+<a class="hover:text-primary transition-colors" href="#">Our Story</a>
+<a class="hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-600 dark:text-slate-400 hover:text-primary">
+<span class="material-icons">shopping_cart</span>
+<span class="absolute top-1 right-1 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">2</span>
+</button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:bg-opacity-90 transition-all">
+                    Sign In
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Container -->
+<main class="pt-24 pb-20 max-w-[1280px] mx-auto px-6">
+<!-- Header & Breadcrumbs -->
+<header class="mb-12">
+<nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-4 uppercase tracking-widest">
+<a class="hover:text-primary" href="#">Home</a>
+<span class="material-icons text-[12px]">chevron_right</span>
+<span class="text-slate-900 dark:text-slate-200">Shop</span>
+</nav>
+<h1 class="text-4xl font-bold text-slate-900 dark:text-white mb-3">Our Coffee Collection</h1>
+<p class="text-slate-600 dark:text-slate-400 max-w-2xl">Ethically sourced beans from across the continent, roasted locally in South Africa with passion and precision.</p>
+</header>
+<div class="flex flex-col lg:flex-row gap-10">
+<!-- Sidebar Filters -->
+<aside class="w-full lg:w-[280px] shrink-0">
+<div class="space-y-8">
+<!-- Origin Filter -->
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4">Origin</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-primary">Ethiopia</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-primary">Kenya</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-primary">Rwanda</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-primary">South Africa</span>
+</label>
+</div>
+</div>
+<!-- Roast Level Filter -->
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4">Roast Level</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" name="roast" type="radio"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-primary">Light Roast</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" name="roast" type="radio"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-primary">Medium Roast</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" name="roast" type="radio"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-primary">Dark Roast</span>
+</label>
+</div>
+</div>
+<!-- Price Range -->
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4">Price Range</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-primary">Under R150</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-primary">R150 - R300</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-primary">Over R300</span>
+</label>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Product Section -->
+<section class="flex-1">
+<!-- Sorting & Count Bar -->
+<div class="flex items-center justify-between mb-8 pb-4 border-b border-slate-200 dark:border-slate-800">
+<span class="text-sm text-slate-500 dark:text-slate-400">Showing <span class="font-medium text-slate-900 dark:text-white">12 products</span></span>
+<div class="flex items-center gap-2">
+<label class="text-sm text-slate-500 dark:text-slate-400">Sort by:</label>
+<select class="bg-transparent border-none text-sm font-semibold focus:ring-0 text-slate-900 dark:text-white cursor-pointer">
+<option>Newest Arrivals</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Best Selling</option>
+</select>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Product Card 1 -->
+<div class="product-card bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded p-4 group">
+<div class="aspect-square bg-slate-50 dark:bg-slate-800/50 mb-4 rounded flex items-center justify-center overflow-hidden">
+<img alt="Table Mountain Roast" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Dark roasted coffee bag with minimalist branding" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqIxIUGM4TK_5OGqwBEgxU41P6NXnV-MwUfPEOfOkN4BiKWY0WSQAmaYzA6g80TkzKxYLDxxFjd91t8uUX8A9XkgVJf8Z8jp_ZWS4HBDu6jDIFNyKzjPRb0rbhMygsj8-PTN9_0AyBGuxGQ_gykosIbI93BY_3PJ3Y1pgDSnbDFjb4wrPZ7vm3tetuXKHSdgq7g7nqi-a2faPjIu-5nWtGpxReQy6hokNNLUIzf4FiGDJLVVEreQolbeAsYjhArzk_sWX2dTTGfUE"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Table Mountain Blend</h3>
+<p class="text-xs text-slate-500 uppercase tracking-tight">Origin: Cape Town, South Africa</p>
+</div>
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold uppercase rounded">Dark Roast</span>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<span class="text-xl font-bold text-slate-900 dark:text-white">R185.00</span>
+<button class="px-4 py-2 border border-primary text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                                    ADD TO CART
+                                </button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="product-card bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded p-4 group">
+<div class="aspect-square bg-slate-50 dark:bg-slate-800/50 mb-4 rounded flex items-center justify-center overflow-hidden">
+<img alt="Yirgacheffe Ethiopia" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Light roast coffee beans in professional packaging" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApc4oOzDp_hHvRSMdruGmjOcHMljfVmvbHkT2Dzo8AWfVNXzUBAQEGCdoJtPgMcvMoh3qPImXYIDMd5Et6V9fbtStrtt9umyWvUkFCBeeHvFvOrAUkhWtd98hJB-avQekMpWDYzgdGMsF_7jcxMeoww3srlFx0_kbkSJlPMatHX6E09FGWbDl3F1A2c4LNL_2N_K4uP2zfX8pv_n_vd1jC4mzISVsgUGR3kCtX1ulDVOdj45lrdl3TQCzpEmp11d6MjRjTdOuSyys"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Yirgacheffe Classic</h3>
+<p class="text-xs text-slate-500 uppercase tracking-tight">Origin: Yirgacheffe, Ethiopia</p>
+</div>
+<span class="px-2 py-0.5 bg-yellow-500/10 text-yellow-600 text-[10px] font-bold uppercase rounded">Light Roast</span>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<span class="text-xl font-bold text-slate-900 dark:text-white">R245.00</span>
+<button class="px-4 py-2 border border-primary text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                                    ADD TO CART
+                                </button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="product-card bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded p-4 group">
+<div class="aspect-square bg-slate-50 dark:bg-slate-800/50 mb-4 rounded flex items-center justify-center overflow-hidden">
+<img alt="Durban Roast" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Medium roast espresso coffee beans package" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC--ohZG4G_7zt_n6lrlz32iVF5o_R0vwhuFYSuyitbmspCEotoicNHJwp8krCMmBtU4Jga0ejQJYpIpo0lFhgGD6HcIpBw3-tJZYGHB3ItBDYa2G31RKHSv4-cRyMQQ-mxa_RQjLwZM77TLrQ2PPpMEXPLh1hcGvA2_s-jVaW7m784LGNcmdRMzOtWRbXZbtH5mCwKY5gpcLYcyXxHIpsLBbouOjajwcXBPvR4CAAwfY1u8YVIRFF2UrxbVxDwdOYSZbuxDp5dG8U"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Durban Sunrise</h3>
+<p class="text-xs text-slate-500 uppercase tracking-tight">Origin: KwaZulu-Natal, SA</p>
+</div>
+<span class="px-2 py-0.5 bg-blue-500/10 text-blue-600 text-[10px] font-bold uppercase rounded">Medium Roast</span>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<span class="text-xl font-bold text-slate-900 dark:text-white">R160.00</span>
+<button class="px-4 py-2 border border-primary text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                                    ADD TO CART
+                                </button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="product-card bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded p-4 group">
+<div class="aspect-square bg-slate-50 dark:bg-slate-800/50 mb-4 rounded flex items-center justify-center overflow-hidden">
+<img alt="Kenyan AA" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Specialty Kenyan coffee beans in brown bag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9i4WIOZ96jfds7AXDoPdibwhD6JxHfkHHZY2lfBWaqXWK60jNMtR8btlNXbwBhzBOvalfW7CZ5onpDDtVctuiplzcbEFu0lK2eO6ko3dywS8CmCGGCjULV0p_Geyi59fdD2LDbN7gYra7IuzwwQKCupNKp0KZLirIx4j5Uf6cc0A1h8P0QjBMBXHCJIKJQKubG9Siy3E4narbJbnDChE6oXmAzCXQbpIr1Zvj-BF_IAc4-LKEfNduDiFC6ccFTc_Z67ptrV3Fkfg"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Mount Kenya AA</h3>
+<p class="text-xs text-slate-500 uppercase tracking-tight">Origin: Central Highlands, Kenya</p>
+</div>
+<span class="px-2 py-0.5 bg-yellow-500/10 text-yellow-600 text-[10px] font-bold uppercase rounded">Light Roast</span>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<span class="text-xl font-bold text-slate-900 dark:text-white">R320.00</span>
+<button class="px-4 py-2 border border-primary text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                                    ADD TO CART
+                                </button>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="product-card bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded p-4 group">
+<div class="aspect-square bg-slate-50 dark:bg-slate-800/50 mb-4 rounded flex items-center justify-center overflow-hidden">
+<img alt="Rwanda Lake Kivu" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Roasted coffee beans from Rwanda highlands" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsPsGISYa49BIO3Dd2toGwC0b4p9HuPOPOiguAmfd3o2orFthPmaNVbyqqzN38F-0g49wgO-THVU1uQ36AogCap_rIn200TfKaMwf9hyz7f4WLZyj09k5OlAgFet9yPx5VDe03du4M3njOdtJmsE5R_kq97lpS7jVj4LQvSTEFd-nQteq95ns5-5ht6p-3fBQWilpVWUwAlJ1U5ePvunZw9_NxMDgqdV79nCeZBO3c6kls7CDgae292m5VacesadezY9td3TVQlxo"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Lake Kivu Single</h3>
+<p class="text-xs text-slate-500 uppercase tracking-tight">Origin: Kivu Region, Rwanda</p>
+</div>
+<span class="px-2 py-0.5 bg-blue-500/10 text-blue-600 text-[10px] font-bold uppercase rounded">Medium Roast</span>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<span class="text-xl font-bold text-slate-900 dark:text-white">R210.00</span>
+<button class="px-4 py-2 border border-primary text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                                    ADD TO CART
+                                </button>
+</div>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="product-card bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded p-4 group">
+<div class="aspect-square bg-slate-50 dark:bg-slate-800/50 mb-4 rounded flex items-center justify-center overflow-hidden">
+<img alt="Johannesburg Gold" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Strong dark roast coffee beans in sleek bag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa8D2CPhK8QmaJY0sq2SxyD1MCWyxpQUIl_JtAkzYtbqNrJcoxyKzyn1yxxFGbV5rqaOpY516HTdEfbZI2jX7echF3wfN3EVWb1pAdN_1qGIck1nHfWGBA3k-tdkwxmPM71tqk6_kVHukyuP77Hpi6FMOyxuwfUFRyPqlySN8ltnpa2KBEmbAJWDq8j5pMBOyJ8O84qgQjPRnCbgfuota50lDU4jQH_tJn2y9yjYzsSu7R0OEyQjrx4Jt2GIFVyGt1zKl04OOVvb8"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Joburg Gold</h3>
+<p class="text-xs text-slate-500 uppercase tracking-tight">Origin: Gauteng, South Africa</p>
+</div>
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold uppercase rounded">Dark Roast</span>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<span class="text-xl font-bold text-slate-900 dark:text-white">R195.00</span>
+<button class="px-4 py-2 border border-primary text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                                    ADD TO CART
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination (Small subtle) -->
+<div class="mt-12 flex justify-center items-center gap-4">
+<button class="w-10 h-10 border border-slate-200 dark:border-slate-800 rounded flex items-center justify-center text-slate-400 cursor-not-allowed">
+<span class="material-icons">chevron_left</span>
+</button>
+<button class="w-10 h-10 bg-primary text-white rounded flex items-center justify-center font-bold">1</button>
+<button class="w-10 h-10 border border-slate-200 dark:border-slate-800 rounded flex items-center justify-center hover:border-primary hover:text-primary transition-colors">2</button>
+<button class="w-10 h-10 border border-slate-200 dark:border-slate-800 rounded flex items-center justify-center hover:border-primary hover:text-primary transition-colors">
+<span class="material-icons">chevron_right</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 pt-16 pb-12">
+<div class="max-w-[1280px] mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+<div class="space-y-6">
+<span class="text-xl font-bold tracking-tight text-primary">SA Coffee Co.</span>
+<p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Crafting the perfect cup through ethical sourcing and local South African roasting since 2012.
+                    </p>
+<div class="flex gap-4">
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-icons text-xl">facebook</span></a>
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-icons text-xl">alternate_email</span></a>
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-icons text-xl">camera_alt</span></a>
+</div>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-widest mb-6">Shop</h4>
+<ul class="space-y-4 text-sm text-slate-600 dark:text-slate-400">
+<li><a class="hover:text-primary" href="#">All Coffee</a></li>
+<li><a class="hover:text-primary" href="#">Brewing Gear</a></li>
+<li><a class="hover:text-primary" href="#">Subscriptions</a></li>
+<li><a class="hover:text-primary" href="#">Gift Cards</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-widest mb-6">Support</h4>
+<ul class="space-y-4 text-sm text-slate-600 dark:text-slate-400">
+<li><a class="hover:text-primary" href="#">Shipping Info</a></li>
+<li><a class="hover:text-primary" href="#">Wholesale Inquiry</a></li>
+<li><a class="hover:text-primary" href="#">Returns Policy</a></li>
+<li><a class="hover:text-primary" href="#">FAQ</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-widest mb-6">Newsletter</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Join our list for exclusive brew guides and early access to rare batches.</p>
+<form class="flex gap-2">
+<input class="flex-1 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="Your email" type="email"/>
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-opacity-90">JOIN</button>
+</form>
+</div>
+</div>
+<div class="pt-8 border-t border-slate-100 dark:border-slate-800 text-center">
+<p class="text-xs text-slate-400">© 2024 SA Coffee Co. All rights reserved. Crafted in Cape Town.</p>
+</div>
+</div>
+</footer>
+<script src="navigation.js"></script>
+</body></html>

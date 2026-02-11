@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SA Coffee Co. | Authentic South African Coffee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#606bd2",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#13141f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .heading-tight {
+            letter-spacing: -0.02em;
+        }
+        .border-subtle {
+            border-color: rgba(0,0,0,0.06);
+        }
+        .dark .border-subtle {
+            border-color: rgba(255,255,255,0.06);
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-background-dark text-[#0F1419] dark:text-gray-100 font-display">
+<!-- Navigation Bar -->
+<nav class="fixed top-0 left-0 right-0 h-[64px] bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-subtle z-50">
+<div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+<!-- Logo -->
+<div class="flex items-center gap-2">
+<span class="text-xl font-bold heading-tight tracking-tight text-[#0F1419] dark:text-white">SA Coffee Co.</span>
+</div>
+<!-- Nav Links -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-[#0F1419] dark:text-gray-300 hover:text-primary transition-colors" href="#">Home</a>
+<div class="relative group">
+<button class="flex items-center gap-1 text-sm font-medium text-[#0F1419] dark:text-gray-300 hover:text-primary transition-colors">
+                        Shop
+                        <span class="material-icons text-sm">expand_more</span>
+</button>
+</div>
+<a class="text-sm font-medium text-[#0F1419] dark:text-gray-300 hover:text-primary transition-colors" href="#">About</a>
+<a class="text-sm font-medium text-[#0F1419] dark:text-gray-300 hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="p-2 text-gray-500 hover:text-[#0F1419] dark:hover:text-white">
+<span class="material-icons">shopping_bag</span>
+</button>
+<button class="bg-primary text-white text-sm font-medium px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">
+                    Sign In
+                </button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="pt-[184px] pb-[120px] px-6 text-center">
+<div class="max-w-4xl mx-auto">
+<h1 class="text-5xl md:text-[64px] font-bold text-[#0F1419] dark:text-white leading-[1.1] heading-tight mb-6">
+                Authentic South African Coffee, Delivered Fresh
+            </h1>
+<p class="text-lg md:text-[18px] text-[#6B7280] dark:text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Experience the rich heritage of the Cape in every cup. Hand-roasted beans sourced ethically from the highlands, delivered straight to your door.
+            </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="bg-primary text-white px-8 py-3 rounded-lg font-medium text-base hover:shadow-lg hover:shadow-primary/20 transition-all">
+                    Shop Now
+                </button>
+<button class="border border-subtle dark:border-gray-700 bg-transparent text-[#0F1419] dark:text-white px-8 py-3 rounded-lg font-medium text-base hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                    Learn Our Story
+                </button>
+</div>
+</div>
+</section>
+<!-- Featured Products Section -->
+<section class="py-[80px] px-6 bg-[#fcfcfd] dark:bg-background-dark/50">
+<div class="max-w-7xl mx-auto">
+<div class="flex items-center justify-between mb-12">
+<h2 class="text-[32px] font-bold text-[#0F1419] dark:text-white heading-tight">Our Signature Blends</h2>
+<a class="text-primary font-medium text-sm flex items-center gap-1 group" href="#">
+                    View All Blends <span class="material-icons text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Product Card 1 -->
+<div class="bg-white dark:bg-background-dark border border-subtle dark:border-gray-800 rounded-xl overflow-hidden group hover:shadow-xl hover:shadow-black/[0.02] transition-all">
+<div class="aspect-square bg-[#F7F8F9] dark:bg-gray-800/50 flex items-center justify-center p-8 overflow-hidden">
+<img alt="Western Cape Coffee" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" data-alt="Premium brown coffee bean bag packaging design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxIUaO4gCiomzMktHd4DcP31PYgUoynXCmAyIdLnbaB_Lv3hupyUevzONsIym6OBmLNZW16F7tr7m1SVfmiDzV8ryDOakVko2YDFpkb8TF-nce_JXKe3Nxr_s4eq0Cbli5kA19G4NNMPGSxtH75-paSaw1kyqm94bQyIre1jojuJ5fPkP-hjlaBzFxZ1WHWNM2xNtJ_Z2gE8fjTktgt0a16v_zKW51q_1wJGyfWQBYpEtTp9CuDLWv-ZwlDjH28czpvRX7Xgpca0Y"/>
+</div>
+<div class="p-6">
+<p class="text-xs font-semibold text-primary uppercase tracking-wider mb-2">Western Cape Highlands</p>
+<h3 class="text-xl font-bold text-[#0F1419] dark:text-white mb-2">Table Mountain Medium</h3>
+<div class="flex items-center justify-between mt-6">
+<span class="text-lg font-semibold text-[#0F1419] dark:text-white">R 245.00</span>
+<button class="bg-primary text-white p-2 rounded-lg hover:opacity-90 transition-opacity">
+<span class="material-icons text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-white dark:bg-background-dark border border-subtle dark:border-gray-800 rounded-xl overflow-hidden group hover:shadow-xl hover:shadow-black/[0.02] transition-all">
+<div class="aspect-square bg-[#F7F8F9] dark:bg-gray-800/50 flex items-center justify-center p-8 overflow-hidden">
+<img alt="Drakensberg Coffee" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" data-alt="Matte black coffee packaging with gold accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5yrvQK8JEoUlFiwp_5khp9yYQeP4VwEjCJj1bfvREiVq4NsVZfXgBikQYBF8_S5C1LpKwbNZTyeSH85upGcd-OKb1wBWC-RxvaxyHiwjBgWQBET6JelTxbVwwgwUbMfZVIf6M7A8r-loQwsmBW0Z40c3pkhckQFrtu_zMcw01p4QRxM_DohDEVa5FjghVWxeq8HNHxKqEaE19P0ivjmJB5dJ1PDbJzyoka23Y7KqiVmnnxUL9nx-QMoemDRTdLrK4-vJ0sHVRT_I"/>
+</div>
+<div class="p-6">
+<p class="text-xs font-semibold text-primary uppercase tracking-wider mb-2">Drakensberg Dark Roast</p>
+<h3 class="text-xl font-bold text-[#0F1419] dark:text-white mb-2">Midnight Peaks Roast</h3>
+<div class="flex items-center justify-between mt-6">
+<span class="text-lg font-semibold text-[#0F1419] dark:text-white">R 270.00</span>
+<button class="bg-primary text-white p-2 rounded-lg hover:opacity-90 transition-opacity">
+<span class="material-icons text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-white dark:bg-background-dark border border-subtle dark:border-gray-800 rounded-xl overflow-hidden group hover:shadow-xl hover:shadow-black/[0.02] transition-all">
+<div class="aspect-square bg-[#F7F8F9] dark:bg-gray-800/50 flex items-center justify-center p-8 overflow-hidden">
+<img alt="Garden Route Coffee" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" data-alt="Modern white coffee bag with colorful label" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRJVH8s3TPGv8H-05qtNTHhGoCW63_dW47g7kjTFvM8kzlTz9oldTgHvEzCDMsCigp5lCR5eQS9R9UmrtZ57FMiH3EubW7POwWgG5OZsp-5nX3GkRPhpgtZ8s2X1KmKLI8oG1VVwnpiHR3tHStSADqPOZDRu19OXsDelzwSBete6nIRojf4QCICxhgjycQtTHFQ75gTrJv-A57C99ic72vFxKprKz3i0ewPahMkqXDbHpPDCR13JwAry2KIumBKuJraYjyBUaA3So"/>
+</div>
+<div class="p-6">
+<p class="text-xs font-semibold text-primary uppercase tracking-wider mb-2">Garden Route Light</p>
+<h3 class="text-xl font-bold text-[#0F1419] dark:text-white mb-2">Wilderness Bloom</h3>
+<div class="flex items-center justify-between mt-6">
+<span class="text-lg font-semibold text-[#0F1419] dark:text-white">R 215.00</span>
+<button class="bg-primary text-white p-2 rounded-lg hover:opacity-90 transition-opacity">
+<span class="material-icons text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="py-[120px] px-6">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16 text-center">
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+<span class="material-icons text-primary">eco</span>
+</div>
+<h4 class="text-lg font-bold text-[#0F1419] dark:text-white mb-3">Ethically Sourced</h4>
+<p class="text-[#6B7280] dark:text-gray-400 text-sm leading-relaxed max-w-[280px]">
+                    Direct trade partnerships ensuring fair compensation for our regional farmers.
+                </p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+<span class="material-icons text-primary">local_fire_department</span>
+</div>
+<h4 class="text-lg font-bold text-[#0F1419] dark:text-white mb-3">Freshly Roasted</h4>
+<p class="text-[#6B7280] dark:text-gray-400 text-sm leading-relaxed max-w-[280px]">
+                    Roasted in small batches daily to capture the complex notes of the harvest.
+                </p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+<span class="material-icons text-primary">local_shipping</span>
+</div>
+<h4 class="text-lg font-bold text-[#0F1419] dark:text-white mb-3">Free Shipping</h4>
+<p class="text-[#6B7280] dark:text-gray-400 text-sm leading-relaxed max-w-[280px]">
+                    Complimentary national shipping on all orders over R500. Door-to-door.
+                </p>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#F7F8F9] dark:bg-background-dark border-t border-subtle pt-20 pb-12 px-6">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+<!-- Brand & Newsletter -->
+<div class="md:col-span-1">
+<span class="text-lg font-bold heading-tight mb-6 block text-[#0F1419] dark:text-white">SA Coffee Co.</span>
+<p class="text-sm text-[#6B7280] dark:text-gray-400 mb-6">Subscribe to receive brewing tips and special offers.</p>
+<div class="flex items-center gap-2">
+<input class="bg-white dark:bg-gray-800 border border-subtle dark:border-gray-700 rounded-lg text-sm px-4 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none w-full" placeholder="Email address" type="email"/>
+<button class="bg-primary text-white p-2 rounded-lg">
+<span class="material-icons">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Links 1 -->
+<div>
+<h5 class="text-sm font-bold text-[#0F1419] dark:text-white mb-6">Shop</h5>
+<ul class="space-y-4">
+<li><a class="text-sm text-[#6B7280] dark:text-gray-400 hover:text-primary transition-colors" href="#">All Products</a></li>
+<li><a class="text-sm text-[#6B7280] dark:text-gray-400 hover:text-primary transition-colors" href="#">Subscription</a></li>
+<li><a class="text-sm text-[#6B7280] dark:text-gray-400 hover:text-primary transition-colors" href="#">Equipment</a></li>
+<li><a class="text-sm text-[#6B7280] dark:text-gray-400 hover:text-primary transition-colors" href="#">Gifts</a></li>
+</ul>
+</div>
+<!-- Links 2 -->
+<div>
+<h5 class="text-sm font-bold text-[#0F1419] dark:text-white mb-6">Company</h5>
+<ul class="space-y-4">
+<li><a class="text-sm text-[#6B7280] dark:text-gray-400 hover:text-primary transition-colors" href="#">Our Story</a></li>
+<li><a class="text-sm text-[#6B7280] dark:text-gray-400 hover:text-primary transition-colors" href="#">Wholesale</a></li>
+<li><a class="text-sm text-[#6B7280] dark:text-gray-400 hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="text-sm text-[#6B7280] dark:text-gray-400 hover:text-primary transition-colors" href="#">Blog</a></li>
+</ul>
+</div>
+<!-- Links 3 -->
+<div>
+<h5 class="text-sm font-bold text-[#0F1419] dark:text-white mb-6">Support</h5>
+<ul class="space-y-4">
+<li><a class="text-sm text-[#6B7280] dark:text-gray-400 hover:text-primary transition-colors" href="#">Contact</a></li>
+<li><a class="text-sm text-[#6B7280] dark:text-gray-400 hover:text-primary transition-colors" href="#">Shipping Info</a></li>
+<li><a class="text-sm text-[#6B7280] dark:text-gray-400 hover:text-primary transition-colors" href="#">Returns</a></li>
+<li><a class="text-sm text-[#6B7280] dark:text-gray-400 hover:text-primary transition-colors" href="#">FAQ</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-subtle dark:border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-xs text-[#6B7280] dark:text-gray-500">© 2024 SA Coffee Co. Built for the modern palate.</p>
+<div class="flex items-center gap-6">
+<a class="text-[#6B7280] hover:text-primary transition-colors" href="#"><span class="material-icons text-xl">facebook</span></a>
+<a class="text-[#6B7280] hover:text-primary transition-colors" href="#"><span class="material-icons text-xl">camera_alt</span></a>
+<a class="text-[#6B7280] hover:text-primary transition-colors" href="#"><span class="material-icons text-xl">alternate_email</span></a>
+</div>
+</div>
+</div>
+</footer>
+<script src="navigation.js"></script>
+</body></html>

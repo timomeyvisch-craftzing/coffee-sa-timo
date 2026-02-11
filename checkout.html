@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SA Coffee Co. Secure Checkout</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#606bd2",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#13141f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .input-linear {
+            @apply w-full border border-gray-200 dark:border-gray-800 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all;
+            background-color: transparent;
+        }
+        .label-linear {
+            @apply block text-[14px] font-medium text-gray-700 dark:text-gray-300 mb-1.5;
+        }
+        .section-border {
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        .dark .section-border {
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 min-h-screen font-display">
+<!-- Minimal Navigation -->
+<nav class="w-full border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-background-dark/50 backdrop-blur-md sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-icons text-white text-xl">coffee</span>
+</div>
+<span class="font-bold text-lg tracking-tight">SA Coffee Co.</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-gray-500">
+<span class="material-icons text-sm">lock</span>
+<span>Secure SSL Encryption</span>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+<!-- Breadcrumbs & Title -->
+<div class="mb-8">
+<nav class="flex items-center gap-2 text-sm text-gray-500 mb-4">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-icons text-xs">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Cart</a>
+<span class="material-icons text-xs text-gray-400">chevron_right</span>
+<span class="text-gray-900 dark:text-white font-medium">Checkout</span>
+</nav>
+<h1 class="text-[40px] font-bold tracking-tight text-gray-900 dark:text-white">Checkout</h1>
+</div>
+<div class="flex flex-col lg:flex-row gap-12">
+<!-- Left Column (60%) -->
+<div class="lg:w-[60%] space-y-10">
+<!-- 1. Contact Information -->
+<section class="pb-10 section-border">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-semibold">Contact Information</h2>
+<span class="text-sm">Already have an account? <a class="text-primary hover:underline" href="#">Log in</a></span>
+</div>
+<div class="space-y-4">
+<div>
+<label class="label-linear">Email Address</label>
+<input class="input-linear bg-white dark:bg-gray-900" placeholder="email@example.com" type="email"/>
+</div>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-gray-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-sm text-gray-600 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-gray-200 transition-colors">Email me with news and offers</span>
+</label>
+</div>
+</section>
+<!-- 2. Shipping Address -->
+<section class="pb-10 section-border">
+<h2 class="text-xl font-semibold mb-6">Shipping Address</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="md:col-span-2">
+<label class="label-linear">Full Name</label>
+<input class="input-linear bg-white dark:bg-gray-900" placeholder="John Doe" type="text"/>
+</div>
+<div class="md:col-span-2">
+<label class="label-linear">Street Address</label>
+<input class="input-linear bg-white dark:bg-gray-900" placeholder="123 Coffee Lane" type="text"/>
+</div>
+<div>
+<label class="label-linear">City</label>
+<input class="input-linear bg-white dark:bg-gray-900" placeholder="Cape Town" type="text"/>
+</div>
+<div>
+<label class="label-linear">Province</label>
+<select class="input-linear bg-white dark:bg-gray-900">
+<option>Western Cape</option>
+<option>Gauteng</option>
+<option>KwaZulu-Natal</option>
+<option>Eastern Cape</option>
+<option>Free State</option>
+<option>Limpopo</option>
+<option>Mpumalanga</option>
+<option>North West</option>
+<option>Northern Cape</option>
+</select>
+</div>
+<div>
+<label class="label-linear">Postal Code</label>
+<input class="input-linear bg-white dark:bg-gray-900" placeholder="8001" type="text"/>
+</div>
+<div>
+<label class="label-linear">Country</label>
+<input class="input-linear bg-gray-50 dark:bg-gray-800 text-gray-500 cursor-not-allowed" disabled="" type="text" value="South Africa"/>
+</div>
+</div>
+</section>
+<!-- 3. Shipping Method -->
+<section class="pb-10 section-border">
+<h2 class="text-xl font-semibold mb-6">Shipping Method</h2>
+<div class="space-y-3">
+<label class="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-800 rounded-lg cursor-pointer hover:border-primary/50 transition-colors bg-white dark:bg-gray-900">
+<div class="flex items-center gap-3">
+<input checked="" class="text-primary focus:ring-primary" name="shipping" type="radio"/>
+<span class="text-sm font-medium">Standard Shipping</span>
+</div>
+<span class="text-sm font-semibold">Free</span>
+</label>
+<label class="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-800 rounded-lg cursor-pointer hover:border-primary/50 transition-colors bg-white dark:bg-gray-900">
+<div class="flex items-center gap-3">
+<input class="text-primary focus:ring-primary" name="shipping" type="radio"/>
+<span class="text-sm font-medium">Express Courier (2-3 Days)</span>
+</div>
+<span class="text-sm font-semibold">R 75.00</span>
+</label>
+<label class="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-800 rounded-lg cursor-pointer hover:border-primary/50 transition-colors bg-white dark:bg-gray-900">
+<div class="flex items-center gap-3">
+<input class="text-primary focus:ring-primary" name="shipping" type="radio"/>
+<span class="text-sm font-medium">Next Day Delivery</span>
+</div>
+<span class="text-sm font-semibold">R 150.00</span>
+</label>
+</div>
+</section>
+<!-- 4. Payment -->
+<section>
+<h2 class="text-xl font-semibold mb-2">Payment</h2>
+<p class="text-sm text-gray-500 mb-6">All transactions are secure and encrypted.</p>
+<div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden">
+<div class="p-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center bg-gray-50/50 dark:bg-gray-800/50">
+<span class="text-sm font-medium">Credit Card</span>
+<div class="flex gap-1">
+<img alt="Visa" class="h-6" data-alt="Visa card logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd6PvH2l9oq8LyLAf0oJa46Nr96vg3r5tyBr5mScJSoIB8ufaSC4SIOhWMZjMEdAgwWhwM8RglJ2zzW_eeNVg4xH0Tlx5pz38DbDlidw6GOHhx7Yc0_j-fOj3HCcgNxhr1txN_zczUVPs07QqQfMz1COYP47BqIAYHXMqyHNwdw4HOnsOk7EpcCn1Y0oPYhb4FzK3VdAp9k-OUtXHi5HKL6CJAQNxGvp51wGve1dPCyaKEnugknre9ShwTCANFdU33bBJb5kA1yF4"/>
+<img alt="Mastercard" class="h-6" data-alt="Mastercard logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-EUYMpfF39Uu2_Qta2mWY11OcQereADWeVjnNYKk_pu-DV1qLCgklfh0kIqpvMpstrHYhnZPeZlRtzyeirukIsgdJUVBjE4twomKaI5soZwl64KeEWBrZDemM4E_jEW-4vyNKLqLwcOIYIq9xKWseCu6fz5DXYFcaKeIzgF6ykSs9sG3o33hdccKb5FICdY-4pAdPcUao_du6odWSvlQK89qFWa5B7IjarTHCePpJbis9OMcT1dhtzwx5gJWEVYaWYgz8CV5zKJE"/>
+</div>
+</div>
+<div class="p-6 space-y-4">
+<!-- Simulated Stripe Element -->
+<div>
+<label class="label-linear">Card Number</label>
+<div class="relative">
+<input class="input-linear bg-transparent" placeholder="0000 0000 0000 0000" type="text"/>
+<span class="material-icons absolute right-3 top-2 text-gray-400">credit_card</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="label-linear">Expiration Date</label>
+<input class="input-linear bg-transparent" placeholder="MM / YY" type="text"/>
+</div>
+<div>
+<label class="label-linear">Security Code (CVC)</label>
+<input class="input-linear bg-transparent" placeholder="123" type="text"/>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-8 w-full bg-primary hover:bg-opacity-90 text-white font-semibold py-4 rounded-lg transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span>Complete Order</span>
+<span class="material-icons text-sm">lock</span>
+</button>
+<div class="mt-4 flex items-center justify-center gap-4 opacity-50">
+<div class="flex items-center gap-1 text-xs">
+<span class="material-icons text-xs">verified_user</span>
+<span>Secure by Stripe</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (40%) - Sticky Order Summary -->
+<div class="lg:w-[40%]">
+<div class="sticky top-24 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-lg font-bold">Order Summary</h2>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider flex items-center gap-1">
+<span class="material-icons text-[12px]">lock</span> Secure
+                        </span>
+</div>
+<!-- Cart Items -->
+<div class="space-y-4 mb-6">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Cape Town Blend" class="w-12 h-12 rounded-md object-cover border border-gray-100 dark:border-gray-800" data-alt="Bag of dark roasted coffee beans" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqYhvTFDNwvYkyLD5Fnh6tsMSzQQxBBMO-h_EhdSdaSp3WzYfGaRm7NGen-dw7tzGlZHpH6Ry1-K2q3VCeL51ff_NrmsP7ZMzeJwepvfsGtWW2vBmOLJ6gNekbjj1Yutl5KB1XQaOx4jbHRbeDw2zwmM3DdFPgtq_43lbcyhR6F0iQlEQb86APVl0-z4qTQZBzk9bv5i8abV1CijULuJLYi7Y6V7fdsk0h5bi8z2keCmcQrCLlEJtLb0dh-KvfWO1HXtu2qDmrqaI"/>
+<span class="absolute -top-2 -right-2 bg-gray-800 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">2</span>
+</div>
+<div class="flex-1">
+<h3 class="text-sm font-medium">Cape Town Blend</h3>
+<p class="text-xs text-gray-500">250g • Ground</p>
+</div>
+<span class="text-sm font-medium">R 299.98</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Drakensberg Dark" class="w-12 h-12 rounded-md object-cover border border-gray-100 dark:border-gray-800" data-alt="Artisanal coffee bag with mountain label" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhdP1os4sSqSdfw5EHu6Uo-qYSY3WyOAGJS_NbGkmJAy1Pmdi07W72iA3qt7djwgt11QxyBSKMyGoUIRQT_kyIN5w9xr_0XlPFDYbnDDvL0nz-YYX8WKENe_WfulXDiHp4Kfskm1SPgnIpz2qabAT0bIssoyLOce7tabz01H62fcHcbuKAj5MLGu4WC-p6_c0QcxmAUiqaqSkoyfZM9Gdwp6puuWV5bwDUtAevsizZ92zGfN06lwsAtqjZnrMzKo-pxL8jATfDjNk"/>
+<span class="absolute -top-2 -right-2 bg-gray-800 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">1</span>
+</div>
+<div class="flex-1">
+<h3 class="text-sm font-medium">Drakensberg Dark</h3>
+<p class="text-xs text-gray-500">250g • Whole Bean</p>
+</div>
+<span class="text-sm font-medium">R 150.01</span>
+</div>
+</div>
+<!-- Promo Code -->
+<div class="flex gap-2 mb-6 pt-6 border-t border-gray-100 dark:border-gray-800">
+<input class="input-linear bg-transparent flex-1" placeholder="Promo code" type="text"/>
+<button class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-sm font-medium rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">Apply</button>
+</div>
+<!-- Totals -->
+<div class="space-y-3 py-6 border-t border-gray-100 dark:border-gray-800">
+<div class="flex justify-between text-sm">
+<span class="text-gray-500">Subtotal</span>
+<span>R 449.99</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-gray-500">Shipping</span>
+<span>R 75.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-gray-500">Taxes (VAT)</span>
+<span>R 0.00</span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-6 border-t border-gray-100 dark:border-gray-800">
+<span class="text-lg font-bold">Total</span>
+<div class="text-right">
+<span class="text-xs text-gray-400 block">ZAR</span>
+<span class="text-2xl font-bold text-gray-900 dark:text-white leading-none">R 524.99</span>
+</div>
+</div>
+<!-- Extra Trust Element -->
+<div class="mt-8 p-4 bg-gray-50 dark:bg-gray-800/30 rounded-lg">
+<div class="flex gap-3">
+<span class="material-icons text-primary">local_shipping</span>
+<div>
+<p class="text-xs font-semibold">Fast &amp; Reliable Delivery</p>
+<p class="text-[10px] text-gray-500">Your coffee is freshly roasted and dispatched within 24 hours of your order.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-20 py-8 border-t border-gray-200 dark:border-gray-800 text-center text-xs text-gray-500">
+<div class="flex items-center justify-center gap-6 mb-4">
+<a class="hover:text-primary" href="#">Refund Policy</a>
+<a class="hover:text-primary" href="#">Shipping Policy</a>
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+</div>
+<p>© 2024 SA Coffee Co. All rights reserved.</p>
+</footer>
+<script src="navigation.js"></script>
+</body></html>
